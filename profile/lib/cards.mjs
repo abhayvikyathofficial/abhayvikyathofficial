@@ -41,27 +41,27 @@ export async function header(cfg, t, face) {
 
   // Right: the name in a 5x7 pixel font, written into a random contribution graph.
   const word = pixelWord(cfg.shortName.slice(0, 8));
-  const cols = Math.max(36, word.width + 6);
-  const rows = 9;
-  const size = Math.min(22, 800 / cols);
-  const gx = 420, gy = 66;
+  // The name stands alone: a faint random contribution graph ripples in at the start of each
+  // loop and fades away as the letters light up, so the finished card has no boxes around it.
+  const size = Math.min(30, 800 / word.width);
+  const cols = Math.floor(800 / size);
+  const rows = word.height;
+  const gx = 420, gy = 70;
   const offX = Math.floor((cols - word.width) / 2);
-  const lit = new Set(word.cells.map(([c, r]) => `${c + offX},${r + 1}`));
+  const lit = new Set(word.cells.map(([c, r]) => `${c + offX},${r}`));
   const rnd = seeded(cfg.username + ":header");
-  // Around the letters the graph stays empty (a one-square halo), and elsewhere it only uses
-  // the two faintest levels, so the lit name reads clearly against it.
-  const nearName = (c, r) => [-1, 0, 1].some((dc) => [-1, 0, 1].some((dr) => lit.has(`${c + dc},${r + dr}`)));
-  const levelOf = (c, r) => { const v = rnd(); return nearName(c, r) ? 0 : v < 0.6 ? 0 : v < 0.92 ? 1 : 2; };
   const clipRects = [];
-  const litStart = 2.0;
+  const litStart = 1.6;
+  card.css(".ghost{opacity:0}");
   for (let c = 0; c < cols; c++) {
     for (let r = 0; r < rows; r++) {
       const x = gx + c * size, y = gy + r * size;
-      card.add(card.square(x, y, size * 0.82, t.squares[levelOf(c, r)], card.anim("pop", 0.25 + c * 0.03 + rnd() * 0.2)));
       if (lit.has(`${c},${r}`)) {
-        const sq = card.square(x, y, size * 0.82, t.squares[4], card.anim("lit", litStart + (c - offX) * 0.05 + r * 0.012));
-        card.add(sq);
-        clipRects.push(card.square(x, y, size * 0.82, "#000"));
+        card.add(card.square(x, y, size * 0.9, t.squares[4], card.anim("pop", litStart + (c - offX) * 0.05 + r * 0.012), 3));
+        clipRects.push(card.square(x, y, size * 0.9, "#000", "", 3));
+      } else if (rnd() < 0.45) {
+        const lvl = 1 + Math.floor(rnd() * 2);
+        card.add(card.square(x, y, size * 0.9, t.squares[lvl], card.anim("ghost", 0.2 + c * 0.03 + rnd() * 0.15), 3));
       }
     }
   }

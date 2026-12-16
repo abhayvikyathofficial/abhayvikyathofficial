@@ -106,6 +106,8 @@ export class Card {
       flip: `0%{opacity:0;transform:scaleX(0)}${p(0.35)}%{opacity:1;transform:scaleX(-.15)}${p(0.6)}%{opacity:1;transform:scaleX(1)}${hold}%{opacity:1;transform:scaleX(1)}${out}%,100%{opacity:0;transform:scaleX(0)}`,
       // lit squares (the name, the streak) switch on, then go out a little before the rest clears
       lit: `0%{opacity:0}${p(0.25)}%{opacity:1}${hold - 6}%{opacity:1}${out - 6}%,100%{opacity:0}`,
+      // background squares that show up briefly while the card builds, then fade out for good
+      ghost: `0%{opacity:0;transform:scale(.2)}${p(0.3)}%{opacity:.85;transform:scale(1)}${p(1.5)}%{opacity:.85;transform:scale(1)}${p(2.1)}%,100%{opacity:0;transform:scale(.6)}`,
       // a highlight band crossing the header name once per loop; it rests off to the side
       sweep: `0%{transform:translateX(0)}${p(1.6)}%,100%{transform:translateX(${this.sweepDistance || 0}px)}`,
       // a line drawing itself (paths use pathLength="1"), then erasing with the clear
@@ -131,6 +133,7 @@ export class Card {
       lit: "ease-in-out",
       sweep: "ease-in-out",
       draw: "linear",
+      ghost: "ease-out",
     };
     const animRules = [...this.used]
       .map((n) => `.${n}{animation:${n} ${T}s ${ease[n]} infinite both;transform-box:fill-box;transform-origin:center}`)
