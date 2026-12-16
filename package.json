@@ -3,10 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "check": "node profile/check.mjs",
+    "preview": "node profile/preview.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs && node profile/check.mjs"
   },
   "devDependencies": {
-    "opentype.js": "1.3.4",
-    "simple-icons": "^16.38.0"
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  },
+  "description": "GitHub profile README for abhayvikyathofficial: animated square SVG cards, rebuilt daily",
+  "engines": {
+    "node": ">=20"
   }
 }

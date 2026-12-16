@@ -1,0 +1,72 @@
+{
+  "username": "abhayvikyathofficial",
+  "shortName": "ABHAY",
+  "fullName": "Abhay Vikyath",
+  "role": "Content & Creative Strategist who vibe codes AI tools and websites",
+  "location": "Bengaluru, India",
+  "website": "https://abhayvikyath.in",
+  "photo": {
+    "file": "photo/avatar.jpg",
+    "crop": { "left": 95, "top": 10, "size": 350 }
+  },
+  "about": [
+    { "message": "build FRIDAY, a voice-first AI assistant for Windows", "when": "today" },
+    { "message": "learn C#, WPF and Gemini Live by vibe coding with Claude", "when": "this week" },
+    { "message": "ship abhayvikyath.in and the work portfolio sites", "when": "last month" },
+    { "message": "start @flipstudio on YouTube: edits, thumbnails, community", "when": "2020" }
+  ],
+  "stack": [
+    { "name": "Claude", "icon": "claude" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Canva", "icon": "canva" },
+    { "name": "Photoshop", "icon": "adobephotoshop" },
+    { "name": "Premiere Pro", "icon": "adobepremierepro" },
+    { "name": "After Effects", "icon": "adobeaftereffects" },
+    { "name": "Framer", "icon": "framer" },
+    { "name": "Notion", "icon": "notion" },
+    { "name": "Meta", "icon": "meta" },
+    { "name": "YouTube", "icon": "youtube" },
+    { "name": "WordPress", "icon": "wordpress" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Vercel", "icon": "vercel" }
+  ],
+  "projects": [
+    {
+      "name": "abhayvikyath.in",
+      "link": "https://abhayvikyath.in",
+      "description": "My personal site: content and creative strategy, services and a CMS-driven portfolio.",
+      "language": "HTML",
+      "tags": ["website", "cms", "seo"]
+    },
+    {
+      "name": "FRIDAY",
+      "link": "https://github.com/abhayvikyathofficial/FRIDAY",
+      "description": "Self-hosted, voice-first AI assistant for Windows with Gemini Live and 200+ PC tools.",
+      "language": "C#",
+      "tags": ["ai", "voice", "wpf"]
+    },
+    {
+      "name": "ABS Studio",
+      "link": "https://github.com/abhayvikyathofficial/ABS-Studio",
+      "description": "OBS Studio fork with a glass UI, multi-platform streaming and low-end PC tuning.",
+      "language": "C",
+      "tags": ["streaming", "obs", "desktop"]
+    },
+    {
+      "name": "Fahhhfinder",
+      "link": "https://github.com/abhayvikyathofficial/Fahhhfinder",
+      "description": "Finds the best moments in Twitch and YouTube VODs, 100% local, with lossless clips.",
+      "language": "Python",
+      "tags": ["ai", "video", "local"]
+    }
+  ],
+  "links": [
+    { "name": "Instagram", "icon": "instagram", "handle": "@flipstudiofficial", "url": "https://www.instagram.com/flipstudiofficial" },
+    { "name": "GitHub", "icon": "github", "handle": "@abhayvikyathofficial", "url": "https://github.com/abhayvikyathofficial" },
+    { "name": "LinkedIn", "icon": "linkedin", "handle": "in/abhayvikyath", "url": "https://www.linkedin.com/in/abhayvikyath/" },
+    { "name": "Email", "icon": "email", "handle": "workswithabhay@gmail.com", "url": "mailto:workswithabhay@gmail.com" }
+  ]
+}
