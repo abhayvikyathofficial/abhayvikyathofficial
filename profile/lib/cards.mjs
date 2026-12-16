@@ -48,14 +48,16 @@ export async function header(cfg, t, face) {
   const offX = Math.floor((cols - word.width) / 2);
   const lit = new Set(word.cells.map(([c, r]) => `${c + offX},${r + 1}`));
   const rnd = seeded(cfg.username + ":header");
-  // faint levels only, so the fully lit name stands out from the graph behind it
-  const levelOf = () => { const r = rnd(); return r < 0.55 ? 0 : r < 0.9 ? 1 : 2; };
+  // Around the letters the graph stays empty (a one-square halo), and elsewhere it only uses
+  // the two faintest levels, so the lit name reads clearly against it.
+  const nearName = (c, r) => [-1, 0, 1].some((dc) => [-1, 0, 1].some((dr) => lit.has(`${c + dc},${r + dr}`)));
+  const levelOf = (c, r) => { const v = rnd(); return nearName(c, r) ? 0 : v < 0.6 ? 0 : v < 0.92 ? 1 : 2; };
   const clipRects = [];
   const litStart = 2.0;
   for (let c = 0; c < cols; c++) {
     for (let r = 0; r < rows; r++) {
       const x = gx + c * size, y = gy + r * size;
-      card.add(card.square(x, y, size * 0.82, t.squares[levelOf()], card.anim("pop", 0.25 + c * 0.03 + rnd() * 0.2)));
+      card.add(card.square(x, y, size * 0.82, t.squares[levelOf(c, r)], card.anim("pop", 0.25 + c * 0.03 + rnd() * 0.2)));
       if (lit.has(`${c},${r}`)) {
         const sq = card.square(x, y, size * 0.82, t.squares[4], card.anim("lit", litStart + (c - offX) * 0.05 + r * 0.012));
         card.add(sq);
